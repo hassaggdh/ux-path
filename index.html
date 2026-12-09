@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مسار UX</title>
+<meta name="claude:search" content="موقع عربي لتعلّم تجربة المستخدم (UX): ست وحدات و١٨ درساً قصيراً مع سؤال تحقق، واختبار شامل، وقاموس مصطلحات. تصميم كحلي ونعناعي مع رسوم Lottie متحركة، وحركة عند التمرير، وانتقالات بين الصفحات. منصة تعليمية، دورة UX بالعربي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning with motion, confident and calm
+   IDEA a designer's prototype in motion: screens assemble, a cursor clicks, the journey draws itself
+   PICTURE Lottie phone wireframe building itself; a journey path drawn by scroll; a pinned horizontal process
+   COLOUR navy #131B2B ground, slate #2F4A63 surfaces, teal #5B91A3 support, mint #CFEAE0 accent and text
+   TYPE Readex Pro display + IBM Plex Sans Arabic text
+   LAYOUT nav; hero text beside Lottie; marquee; counters; journey; pinned process; CTA; views swap with a curtain */
+:root{color-scheme:dark;--n:#131B2B;--s:#2F4A63;--t:#5B91A3;--m:#CFEAE0;--ink:#e6f2ee;--mut:#9fbcc4;--card:#1a2438;--bad:#ff8a7a;--e:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--n);color:var(--ink);font:16px/1.75 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;line-height:1.15;margin:0;text-wrap:balance;color:#fff}
+h1{font-size:clamp(36px,5.6vw,64px);line-height:1.1}
+h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:10px}
+h3{font-size:20px}
+p{margin:0 0 12px}
+a{color:var(--m)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--m);outline-offset:3px}
+.wrap{max-width:1240px;margin-inline:auto}
+#view,footer,nav{overflow-x:clip}
+.band{padding:clamp(48px,7vw,110px) max(5vw,16px)}
+.lead{color:var(--mut);font-size:18px;max-width:36em}
+#pb{position:fixed;top:0;inset-inline:0;height:3px;z-index:30;background:var(--m);transform-origin:right;transform:scaleX(0)}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--n) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--s)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px clamp(10px,3vw,28px);padding:10px max(5vw,16px)}
+.logo{font:700 22px "Readex Pro",sans-serif;color:#fff;text-decoration:none;margin-inline-end:auto;display:flex;align-items:center;gap:10px}
+.logo i{width:28px;height:28px;border-radius:8px 8px 8px 2px;background:linear-gradient(135deg,var(--m),var(--t));animation:spin 8s linear infinite}
+@keyframes spin{50%{border-radius:50%;transform:rotate(180deg)}}
+nav a.l{position:relative;color:var(--ink);text-decoration:none;font-weight:600;padding:10px 2px}
+nav a.l::after{content:"";position:absolute;inset-inline:0;bottom:4px;height:2px;background:var(--m);transform:scaleX(0);transition:transform .35s var(--e)}
+nav a.l:hover::after,nav a.l.on::after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:2px solid var(--m);background:transparent;color:var(--m);font-weight:600;text-decoration:none;transition:transform .25s var(--e),background .25s,color .25s}
+.btn:hover{transform:translateY(-3px)}
+.btn.pri{background:var(--m);color:var(--n)}
+.btn.pri:hover{background:#fff;border-color:#fff}
+.btn:disabled{opacity:.35;cursor:default;transform:none}
+#cur{position:fixed;inset:0;z-index:50;pointer-events:none;visibility:hidden;overflow:hidden}
+#cur i{position:absolute;inset:0;transform:translateX(100%)}
+#cur i:first-child{background:var(--t)}
+#cur i:nth-child(2){background:var(--m)}
+#cur b{position:absolute;inset:0;display:grid;place-items:center;font:700 clamp(32px,6vw,64px) "Readex Pro";color:var(--n);opacity:0}
+html.js [data-r]{opacity:0;transform:translateY(40px);transition:opacity .8s var(--e),transform .8s var(--e);transition-delay:var(--d,0s)}
+html.js [data-r=r]{transform:translateX(60px)}
+html.js [data-r=l]{transform:translateX(-60px)}
+html.js [data-r=s]{transform:scale(.85)}
+html.js [data-r].in{opacity:1;transform:none}
+.hero{position:relative;overflow:hidden;padding-top:clamp(36px,5vw,72px)}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.45;pointer-events:none}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.w{display:inline-block;opacity:0;transform:translateY(.6em) rotate(4deg);animation:rise .9s var(--e) forwards;animation-delay:calc(var(--i)*90ms + 150ms)}
+@keyframes rise{to{opacity:1;transform:none}}
+h1 .hl{color:var(--m)}
+.hero .lead{margin-top:18px;opacity:0;animation:rise .9s var(--e) .55s forwards}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero .acts{opacity:0;animation:rise .9s var(--e) .7s forwards}
+.mini{display:flex;align-items:center;gap:12px;margin-top:26px;color:var(--mut);font-size:15px}
+.mini .bar{flex:1;max-width:220px}
+.bar{height:8px;background:var(--s);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--m);border-radius:6px;transition:width 1s var(--e)}
+.lot{position:relative;aspect-ratio:400/420;width:min(100%,460px);justify-self:center}
+.lot::before{content:"";position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle,rgba(91,145,163,.45),transparent 70%);animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.12);opacity:.6}}
+.lot>div{position:relative;width:100%;height:100%}
+[data-lot]{pointer-events:none;overflow:hidden}
+.mq{overflow:hidden;border-block:1px solid var(--s);background:var(--s);padding:14px 0}
+.mq-t{display:flex;width:max-content;animation:mq 40s linear infinite}
+.mq span{font:600 20px "Readex Pro";color:var(--m);padding-inline:22px;white-space:nowrap}
+.mq span::after{content:"✦";color:var(--t);margin-inline-start:44px}
+@keyframes mq{to{transform:translateX(50%)}}
+.cnt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.cnt div{border-top:2px solid var(--t);padding-top:14px}
+.cnt b{display:block;font:700 clamp(40px,5vw,64px)/1 "Readex Pro";color:var(--m)}
+.cnt span{color:var(--mut)}
+.jr{position:relative;display:grid;gap:34px;margin-top:40px}
+.jr svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.stn{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 140px minmax(0,1fr);align-items:center}
+.dot{grid-column:2;grid-row:1;justify-self:center;width:26px;height:26px;border-radius:50%;background:var(--n);border:3px solid var(--s);transition:background .4s,border-color .4s,transform .4s var(--e);z-index:1}
+.stn.a .dot{translate:26px}
+.stn.b .dot{translate:-26px}
+.dot.on{background:var(--m);border-color:var(--m);transform:scale(1.25)}
+.sc{grid-row:1;display:block;background:var(--card);border:1px solid var(--s);border-radius:18px;padding:22px;text-decoration:none;color:var(--ink);transition:transform .35s var(--e),border-color .35s}
+.sc:hover{transform:translateY(-6px);border-color:var(--t)}
+.stn.a .sc{grid-column:1}
+.stn.b .sc{grid-column:3}
+.sc small{color:var(--t);font-weight:600}
+.sc h3{margin:4px 0 6px}
+.sc p{color:var(--mut);margin:0 0 12px;font-size:15px}
+.hs{position:relative;height:340vh;background:linear-gradient(var(--n),#172235)}
+.hs-in{position:sticky;top:64px;height:calc(100svh - 64px);display:flex;flex-direction:column;justify-content:center;gap:28px;overflow:hidden}
+.hs-head{padding-inline:max(5vw,16px);max-width:1240px;width:100%;margin-inline:auto}
+.trk{display:flex;gap:20px;width:max-content;padding-inline:max(5vw,16px);will-change:transform}
+.step{width:min(78vw,380px);background:var(--s);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.step svg{width:100%;height:150px}
+.step b{font:700 15px "Readex Pro";color:var(--m)}
+.step p{margin:0;color:#d9e8e4}
+.hs-bar{height:4px;background:var(--s);margin-inline:max(5vw,16px);border-radius:4px;overflow:hidden}
+.hs-bar i{display:block;height:100%;background:var(--m);transform-origin:right;transform:scaleX(0)}
+.cta{background:var(--m);color:var(--n);text-align:center;position:relative;overflow:hidden}
+.cta h2{color:var(--n)}
+.cta .btn{background:var(--n);color:var(--m);border-color:var(--n)}
+.ring{position:absolute;border:2px solid var(--t);border-radius:50%;opacity:.5;animation:float 9s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-24px) rotate(20deg)}}
+.ugrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:22px}
+.lc{display:flex;align-items:center;gap:14px;min-height:64px;padding:14px 18px;background:var(--card);border:1px solid var(--s);border-radius:16px;color:var(--ink);text-decoration:none;transition:transform .3s var(--e),border-color .3s,background .3s}
+.lc:hover{transform:translateX(-6px);border-color:var(--t);background:#1f2c43}
+.lc .ck{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--t);display:grid;place-items:center;font-size:14px;color:var(--n)}
+.lc.done .ck{background:var(--m);border-color:var(--m)}
+.lc .mn{margin-inline-start:auto;color:var(--mut);font-size:14px;white-space:nowrap}
+.uh{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-top:48px;border-bottom:1px solid var(--s);padding-bottom:10px}
+.uh span{color:var(--mut);white-space:nowrap}
+.lv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:clamp(20px,4vw,48px);align-items:start}
+.crumb{color:var(--t);font-weight:600;margin-bottom:10px}
+.crumb a{color:var(--t)}
+.lv h1{font-size:clamp(32px,4.4vw,50px);margin-bottom:22px}
+.body{font-size:17px}
+.body ul{padding-inline-start:22px}
+.body li{margin-bottom:6px}
+.body b{color:#fff}
+.note{border-inline-start:4px solid var(--m);padding:12px 18px;background:var(--card);border-radius:0 12px 12px 0;margin:16px 0}
+.chk{margin-top:28px;padding:22px;border-radius:20px;background:var(--card);border:1px solid var(--s)}
+.chk>p{font-weight:600;color:#fff}
+.opts{display:grid;gap:10px}
+.opt{min-height:50px;text-align:start;padding:10px 18px;border-radius:14px;border:1.5px solid var(--s);background:var(--n);color:var(--ink);transition:transform .2s var(--e),border-color .2s,background .3s}
+.opt:hover{border-color:var(--t);transform:translateX(-4px)}
+.opt.right{background:var(--m);border-color:var(--m);color:var(--n);animation:yes .5s var(--e)}
+.opt.wrong{border-color:var(--bad);color:var(--bad);animation:no .4s}
+@keyframes yes{40%{transform:scale(1.04)}}
+@keyframes no{20%,60%{transform:translateX(8px)}40%,80%{transform:translateX(-8px)}}
+.fb{min-height:26px;margin-top:10px;font-weight:600}
+aside{position:sticky;top:90px;background:var(--card);border:1px solid var(--s);border-radius:20px;padding:18px}
+aside h3{font-size:17px;margin-bottom:8px}
+aside a{display:flex;gap:10px;align-items:center;padding:10px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:15px}
+aside a:hover{background:var(--s)}
+aside a[aria-current=page]{background:var(--m);color:var(--n);font-weight:600}
+.quiz{max-width:780px;margin:24px auto 0;background:var(--card);border:1px solid var(--s);border-radius:28px;padding:clamp(22px,4vw,44px);overflow:hidden}
+.qn{color:var(--t);font-weight:600;margin-top:14px}
+.qq{font:600 clamp(20px,2.6vw,26px)/1.5 "Readex Pro";color:#fff;margin:8px 0 20px}
+.okl{width:180px;height:180px;margin:0 auto}
+.score{font:700 clamp(56px,9vw,88px)/1 "Readex Pro";color:var(--m);text-align:center}
+.rev{margin-top:18px;display:grid;gap:10px}
+.rev div{padding:12px 16px;border-radius:12px;background:var(--n);font-size:15px}
+.gh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
+input[type=search]{font:inherit;font-size:16px;min-height:50px;width:min(100%,340px);padding:0 20px;border:2px solid var(--s);border-radius:999px;background:var(--card);color:var(--ink);transition:border-color .3s}
+input[type=search]:focus{border-color:var(--m);outline:none}
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px;margin-top:26px}
+.term{background:var(--card);border:1px solid var(--s);border-radius:20px;padding:20px;animation:pop .5s var(--e) both;animation-delay:var(--d);transition:transform .3s var(--e),border-color .3s}
+.term:hover{transform:translateY(-5px) rotate(-1deg);border-color:var(--t)}
+@keyframes pop{from{opacity:0;transform:scale(.9) translateY(16px)}}
+.term b{font:700 19px "Readex Pro";color:var(--m);display:block}
+.term em{font-style:normal;font-size:14px;color:var(--t);direction:ltr;unicode-bidi:isolate}
+.term p{margin:8px 0 0;font-size:15px}
+footer{border-top:1px solid var(--s);background:#0e1521}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px}
+footer small{color:var(--mut)}
+@media(max-width:900px){.lv{grid-template-columns:minmax(0,1fr)}aside{position:static}.hgrid{grid-template-columns:minmax(0,1fr)}.lot{width:min(100%,360px)}}
+@media(max-width:700px){nav a.l[data-v=home]{display:none}html.js [data-r=l],html.js [data-r=r]{transform:translateY(40px)}.cnt{grid-template-columns:repeat(2,minmax(0,1fr))}.stn{grid-template-columns:56px minmax(0,1fr)}.dot{grid-column:1}.stn .sc,.stn.a .sc,.stn.b .sc{grid-column:2}.stn.a .dot{translate:8px}.stn.b .dot{translate:-8px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.w,.hero .lead,.hero .acts{opacity:1;transform:none}html.js [data-r]{opacity:1;transform:none}.hs{height:auto}.hs-in{position:static;height:auto;padding-block:60px}.trk{overflow-x:auto;width:auto}}
+</style>
+</head>
+<body>
+<div id="pb"></div>
+<nav><div class="wrap">
+  <a class="logo" href="#home"><i></i>مسار UX</a>
+  <a class="l" href="#home" data-v="home">الرئيسية</a>
+  <a class="l" href="#lessons" data-v="lessons">الدروس</a>
+  <a class="l" href="#quiz" data-v="quiz">الاختبار</a>
+  <a class="l" href="#glossary" data-v="glossary">المصطلحات</a>
+</div></nav>
+<main id="view"><section class="band"><h1>مسار UX</h1><p class="lead">جاري التحميل…</p></section></main>
+<footer class="band"><div class="wrap">
+  <div><b style="font:700 22px 'Readex Pro';color:#fff">مسار UX</b><p style="color:var(--mut)">منصة مجانية لتعلّم أساسيات تجربة المستخدم باللغة العربية.</p></div>
+  <div><b>الأقسام</b><p><a href="#lessons">الدروس</a> · <a href="#quiz">الاختبار</a> · <a href="#glossary">المصطلحات</a></p></div>
+  <div><b>للتعمّق</b><p><a href="https://www.nngroup.com/articles/ten-usability-heuristics/">مبادئ نيلسن العشرة</a><br><a href="https://www.w3.org/WAI/standards-guidelines/wcag/">إرشادات WCAG</a></p><small>تقدّمك محفوظ في متصفحك فقط.</small></div>
+</div></footer>
+<div id="cur" aria-hidden="true"><i></i><i></i><b>مسار UX</b></div>
+<script>
+{
+document.documentElement.classList.add("js");
+const U=[
+{t:"أساسيات UX",s:"الأساسيات",L:[
+{t:"ما هي تجربة المستخدم؟",m:5,b:`<p>تجربة المستخدم (UX) هي كل ما يشعر به الشخص ويمرّ فيه أثناء استخدام منتج أو خدمة: هل وصل لهدفه بسهولة؟ هل شعر بالثقة؟ هل رجع مرة ثانية؟</p><p>المصمم لا يبدأ من الشكل، بل من سؤال: <b>مين المستخدم، وش يبغى يسوي، وش اللي يعيقه؟</b></p><ul><li><b>مفيد:</b> يحل مشكلة حقيقية.</li><li><b>سهل:</b> يقدر المستخدم يستخدمه بدون شرح.</li><li><b>مرغوب:</b> ممتع ويبني ثقة.</li></ul>`,q:"ما أهم سؤال يبدأ منه مصمم UX؟",o:["أي لون نستخدم؟","مين المستخدم ووش يحتاج؟","كم عدد الصفحات؟","أي خط أجمل؟"],a:1},
+{t:"الفرق بين UX و UI",m:4,b:`<p><b>UI</b> (واجهة المستخدم) هي الطبقة المرئية: الألوان، الخطوط، الأزرار، المسافات.</p><p><b>UX</b> أوسع: يشمل البحث، ترتيب المحتوى، تدفق الخطوات، وكيف يحس المستخدم من أول لحظة لآخرها.</p><div class="note">تشبيه سريع: لو المنتج بيت، الـ UX هو المخطط وتوزيع الغرف، والـ UI هو الدهان والأثاث.</div>`,q:"أي من التالي يُعتبر عمل UI أكثر من UX؟",o:["مقابلة المستخدمين","ترتيب خطوات الدفع","اختيار ألوان الأزرار","تحليل سبب ترك السلة"],a:2},
+{t:"عملية التفكير التصميمي",m:6,b:`<p>التفكير التصميمي (Design Thinking) خمس مراحل تتكرر، مو خط مستقيم:</p><ul><li><b>التعاطف:</b> افهم المستخدم من خلال البحث.</li><li><b>التعريف:</b> صِغ المشكلة بجملة واضحة.</li><li><b>توليد الأفكار:</b> كثّر الحلول قبل ما تختار.</li><li><b>النموذج الأولي:</b> ابنِ نسخة سريعة رخيصة.</li><li><b>الاختبار:</b> جرّبها مع مستخدمين حقيقيين وارجع للمراحل السابقة.</li></ul>`,q:"ما المرحلة التي تأتي مباشرة بعد التعاطف؟",o:["الاختبار","التعريف","النموذج الأولي","الإطلاق"],a:1}]},
+{t:"بحث المستخدم",s:"البحث",L:[
+{t:"المقابلات مع المستخدمين",m:6,b:`<p>المقابلة تكشف <b>لماذا</b> يتصرف الناس بطريقة معينة. خمس مقابلات جيدة غالباً تكشف أغلب المشاكل المتكررة.</p><ul><li>اسأل عن مواقف حقيقية حصلت: «آخر مرة طلبت أكل، وش صار؟»</li><li>تجنب الأسئلة الموجّهة مثل «ما رأيك أن التطبيق سهل؟»</li><li>اسمع أكثر مما تتكلم، واسأل «ليش؟» بلطف.</li></ul>`,q:"أي سؤال مقابلة أفضل؟",o:["ألا تعتقد أن الزر واضح؟","هل تحب ميزتنا الجديدة؟","احكِ لي عن آخر مرة حجزت فيها موعد","هل التطبيق سهل؟"],a:2},
+{t:"الاستبيانات والتحليلات",m:5,b:`<p>البحث نوعان: <b>نوعي</b> (مقابلات، ملاحظة) يجاوب على «ليش؟»، و<b>كمّي</b> (استبيانات، تحليلات) يجاوب على «كم؟».</p><p>التحليلات توريك أن 60٪ يتركون صفحة الدفع، لكن المقابلة توريك السبب. الأفضل تجمع الاثنين.</p>`,q:"تبغى تعرف «كم مستخدم يترك صفحة التسجيل»، أي طريقة أنسب؟",o:["مقابلة واحدة","التحليلات","فرز البطاقات","رسم شخصية"],a:1},
+{t:"الشخصيات (Personas)",m:5,b:`<p>الشخصية ملف خيالي مبني على بيانات بحث حقيقية، يمثل فئة من المستخدمين: أهدافها، إحباطاتها، وسياق استخدامها.</p><div class="note">مثال: «سارة، ٢٨ سنة، موظفة، تطلب أغراض البيت من الجوال وهي في الطريق، تكره الخطوات الكثيرة عند الدفع».</div><p>الشخصية تساعد الفريق يتخذ قرارات باسم مستخدم واضح بدل «الكل».</p>`,q:"على ماذا تُبنى الشخصية الجيدة؟",o:["خيال المصمم","بيانات بحث حقيقية","رأي المدير","المنافسين فقط"],a:1}]},
+{t:"هندسة المعلومات",s:"التنظيم",L:[
+{t:"فرز البطاقات",m:5,b:`<p>في فرز البطاقات (Card Sorting) تعطي المستخدمين بطاقات عليها محتوى الموقع، ويجمعونها في مجموعات منطقية لهم.</p><ul><li><b>مفتوح:</b> هم يسمّون المجموعات.</li><li><b>مغلق:</b> أنت تعطيهم أسماء المجموعات.</li></ul><p>النتيجة: قائمة تنقل تشبه طريقة تفكير المستخدم، مو طريقة تفكير الشركة.</p>`,q:"في فرز البطاقات المفتوح، من يسمّي المجموعات؟",o:["المصمم","المستخدمون","المطور","لا أحد"],a:1},
+{t:"خريطة الموقع والتنقل",m:4,b:`<p>خريطة الموقع (Sitemap) مخطط شجري لكل الصفحات وعلاقتها ببعض. منها تطلع القائمة الرئيسية.</p><ul><li>خلّ أسماء الأقسام بلغة المستخدم.</li><li>قلّل العمق: كل نقرة إضافية تخسّرك مستخدمين.</li><li>بيّن للمستخدم وين هو الآن (مسار التنقل، عنصر مُفعّل).</li></ul>`,q:"ما فائدة إظهار «وين أنا الآن» في التنقل؟",o:["تزيين الصفحة","يقلل ضياع المستخدم","يسرّع التحميل","يحسّن الألوان"],a:1},
+{t:"رحلة المستخدم",m:6,b:`<p>خريطة الرحلة (Journey Map) ترسم خطوات المستخدم لتحقيق هدف، ومعها مشاعره وأفكاره ونقاط الألم في كل خطوة.</p><p>مثلاً رحلة حجز موعد: يبحث ← يقارن ← يختار وقت ← يدفع ← يستلم تذكير. لو المشاعر نزلت عند «يختار وقت»، هنا فرصة التحسين.</p>`,q:"ماذا تكشف خريطة الرحلة غالباً؟",o:["أسماء الخطوط","نقاط الألم في كل خطوة","حجم قاعدة البيانات","سعر المنتج"],a:1}]},
+{t:"الإطارات والنماذج",s:"التصميم",L:[
+{t:"الإطارات السلكية (Wireframes)",m:5,b:`<p>الإطار السلكي هيكل بسيط بالأبيض والأسود يوضح مكان كل عنصر وأولويته، بدون ألوان أو صور نهائية.</p><p>الهدف: نتناقش في <b>البنية والمحتوى</b> قبل ما ننشغل بالجماليات. ابدأ بالورقة والقلم، أسرع شي.</p>`,q:"لماذا تكون الإطارات السلكية بدون ألوان عادة؟",o:["لأن الألوان غالية","للتركيز على البنية والمحتوى","لأن الأدوات ما تدعم الألوان","لتوفير مساحة"],a:1},
+{t:"النماذج الأولية (Prototypes)",m:5,b:`<p>النموذج الأولي نسخة تفاعلية تحاكي المنتج. تتدرج دقته:</p><ul><li><b>منخفض الدقة:</b> ورق أو إطارات مربوطة ببعض، سريع ورخيص.</li><li><b>عالي الدقة:</b> شكل قريب من النهائي، مناسب لاختبار التفاصيل.</li></ul><div class="note">قاعدة: اختبر الفكرة بأقل دقة تكفي للإجابة على سؤالك.</div>`,q:"متى نستخدم نموذجاً منخفض الدقة؟",o:["لاختبار فكرة مبكراً وبسرعة","لتسليم المطور النهائي","لاختيار درجة اللون","للتسويق"],a:0},
+{t:"أدوات المصمم",m:4,b:`<p>أشهر أداة اليوم هي <b>Figma</b>: تصميم، نماذج تفاعلية، ومكتبات مكوّنات مشتركة مع الفريق. معها أدوات مثل FigJam للعصف الذهني، وMaze أو Useberry للاختبار عن بعد.</p><p>الأداة مو هي المهارة: المهارة فهم المشكلة وترتيب الحل.</p>`,q:"ما فائدة مكتبة المكوّنات (Components)؟",o:["تبطئ العمل","توحيد التصميم وإعادة الاستخدام","تمنع التعاون","تزيد الألوان"],a:1}]},
+{t:"اختبار قابلية الاستخدام",s:"الاختبار",L:[
+{t:"اختبار المستخدم",m:6,b:`<p>تعطي المستخدم مهمة حقيقية («احجز موعد يوم الخميس») وتراقبه بدون مساعدة، وتطلب منه يفكر بصوت عالي.</p><ul><li>لا تشرح الواجهة قبل الاختبار.</li><li>سجّل وين تردد أو أخطأ.</li><li>٥ مستخدمين لكل جولة كافية لاكتشاف أغلب المشاكل الكبيرة.</li></ul>`,q:"ماذا تفعل إذا تاه المستخدم أثناء الاختبار؟",o:["تشرح له فوراً","تلاحظ وتسجّل وتسأله عن تفكيره","توقف الاختبار","تعيد التصميم أمامه"],a:1},
+{t:"مبادئ نيلسن العشرة",m:7,b:`<p>عشر قواعد عامة لتقييم أي واجهة، أهمها:</p><ul><li><b>إظهار حالة النظام:</b> المستخدم يعرف وش يصير (تحميل، تم الحفظ).</li><li><b>التحكم والحرية:</b> زر تراجع وإلغاء واضح.</li><li><b>الاتساق:</b> نفس الشي يبان بنفس الشكل في كل مكان.</li><li><b>منع الأخطاء:</b> أفضل من رسالة خطأ جميلة.</li><li><b>التعرّف بدل التذكّر:</b> اعرض الخيارات بدل ما تخليه يحفظها.</li></ul>`,q:"ظهور «جارِ الحفظ…» بعد الضغط يطبّق أي مبدأ؟",o:["الجماليات","إظهار حالة النظام","المرونة","التوثيق"],a:1},
+{t:"مقاييس قابلية الاستخدام",m:5,b:`<p>أرقام تساعدك تقارن قبل وبعد:</p><ul><li><b>معدل إنجاز المهمة:</b> كم واحد خلّص المهمة.</li><li><b>الوقت على المهمة.</b></li><li><b>معدل الأخطاء.</b></li><li><b>SUS:</b> استبيان من ١٠ أسئلة يعطي نتيجة من ١٠٠، والمتوسط تقريباً ٦٨.</li></ul>`,q:"ما متوسط نتيجة SUS تقريباً؟",o:["٣٠","٥٠","٦٨","٩٥"],a:2}]},
+{t:"مبادئ الواجهة والوصول",s:"الوصول",L:[
+{t:"التسلسل البصري",m:5,b:`<p>التسلسل البصري يوجّه العين لأهم شي أولاً باستخدام: الحجم، الوزن، اللون، المسافة، والموقع.</p><ul><li>زر رئيسي واحد واضح في كل شاشة.</li><li>المسافات تجمع العناصر المرتبطة (قانون القرب).</li><li>في الواجهات العربية تبدأ العين من اليمين.</li></ul>`,q:"كيف تُظهر الإجراء الأهم في الشاشة؟",o:["تخلي كل الأزرار متشابهة","زر رئيسي واحد بارز","تكتبه بخط صغير","تخفيه في القائمة"],a:1},
+{t:"قانون فيتس وقانون هيك",m:5,b:`<p><b>فيتس:</b> كلما كان الهدف أكبر وأقرب، كان الوصول له أسرع. لذلك الأزرار المهمة كبيرة (٤٤ بكسل على الأقل للمس).</p><p><b>هيك:</b> كلما زادت الخيارات، زاد وقت اتخاذ القرار. قسّم الخيارات الكثيرة لمجموعات أو خطوات.</p>`,q:"قائمة فيها ٣٠ خياراً تبطئ المستخدم. أي قانون يفسّر ذلك؟",o:["فيتس","هيك","جاذبية نيوتن","مور"],a:1},
+{t:"إمكانية الوصول (WCAG)",m:6,b:`<p>التصميم للجميع، بمن فيهم ذوو الإعاقات البصرية أو الحركية. أساسيات من إرشادات WCAG:</p><ul><li>تباين نص لا يقل عن ٤.٥:١.</li><li>نص بديل للصور.</li><li>كل شي يشتغل بلوحة المفاتيح مع مؤشر تركيز واضح.</li><li>لا تعتمد على اللون وحده لتوصيل معلومة.</li></ul>`,q:"ما الحد الأدنى لتباين النص العادي في WCAG (مستوى AA)؟",o:["٢:١","٣:١","٤.٥:١","١٠:١"],a:2}]}
+];
+const G=[["تجربة المستخدم","UX","كل ما يمر فيه المستخدم ويحس به أثناء استخدام المنتج."],["واجهة المستخدم","UI","الطبقة المرئية: ألوان، خطوط، أزرار ومسافات."],["الشخصية","Persona","ملف خيالي مبني على بحث يمثّل فئة من المستخدمين."],["خريطة الرحلة","Journey Map","خطوات المستخدم ومشاعره ونقاط الألم لتحقيق هدف."],["الإطار السلكي","Wireframe","هيكل بسيط يوضح مكان العناصر بدون تفاصيل بصرية."],["نموذج أولي","Prototype","نسخة تفاعلية تحاكي المنتج للاختبار."],["فرز البطاقات","Card Sorting","طريقة لمعرفة كيف يجمّع المستخدمون المحتوى."],["خريطة الموقع","Sitemap","مخطط شجري لصفحات الموقع وعلاقاتها."],["قابلية الاستخدام","Usability","مدى سهولة وفعالية استخدام المنتج لتحقيق هدف."],["نقطة ألم","Pain Point","موضع إحباط أو صعوبة يواجهها المستخدم."],["اختبار A/B","A/B Testing","مقارنة نسختين على مستخدمين حقيقيين لمعرفة الأفضل."],["دعوة لإجراء","CTA","زر أو رابط يطلب من المستخدم خطوة واضحة."],["إمكانية الوصول","Accessibility","تصميم يقدر يستخدمه الجميع بمن فيهم ذوو الإعاقة."],["نظام التصميم","Design System","مكوّنات وقواعد موحّدة يعيد الفريق استخدامها."],["التقييم الاستدلالي","Heuristic Evaluation","فحص الواجهة مقابل مبادئ معروفة مثل مبادئ نيلسن."],["معمارية المعلومات","Information Architecture","تنظيم المحتوى وتسميته ليسهل الوصول إليه."]];
+const all=[];U.forEach((u,i)=>u.L.forEach((l,j)=>all.push({u:i,j,l,id:i+"-"+j})));
+const ar=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+
+const $=id=>document.getElementById(id);
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let S={done:[],best:null};
+try{Object.assign(S,JSON.parse(localStorage.getItem("uxpath")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("uxpath",JSON.stringify(S))}catch(e){}};
+const isDone=id=>S.done.includes(id);
+const pct=()=>Math.round(S.done.length/all.length*100);
+const nextL=()=>all.find(x=>!isDone(x.id))||all[0];
+const mins=all.reduce((a,x)=>a+x.l.m,0);
+const STEPS=[
+["التعاطف","اجلس مع المستخدمين، راقبهم واسمع قصصهم قبل ما تفكر بأي حل.",`<circle cx="120" cy="70" r="34" fill="#CFEAE0"/><circle cx="210" cy="70" r="34" fill="#5B91A3"/><path d="M70 150c0-30 22-46 50-46s50 16 50 46M160 150c0-30 22-46 50-46s50 16 50 46" fill="#131B2B"/><path d="M150 30c8-10 22-6 22 6 0 12-22 22-22 22s-22-10-22-22c0-12 14-16 22-6z" fill="#ff8a7a"/>`],
+["التعريف","حوّل كل ما سمعته لجملة مشكلة واحدة واضحة يتفق عليها الفريق.",`<rect x="60" y="20" width="220" height="120" rx="16" fill="#131B2B"/><rect x="84" y="48" width="150" height="12" rx="6" fill="#CFEAE0"/><rect x="84" y="72" width="110" height="12" rx="6" fill="#5B91A3"/><rect x="84" y="96" width="170" height="12" rx="6" fill="#5B91A3"/><circle cx="262" cy="30" r="22" fill="#CFEAE0"/><text x="262" y="38" text-anchor="middle" font-size="24" font-weight="700" fill="#131B2B">?</text>`],
+["توليد الأفكار","اكتب أفكاراً كثيرة بسرعة على ملاحظات لاصقة، ولا تحكم عليها مبكراً.",`<g fill="#CFEAE0"><rect x="50" y="30" width="70" height="70" rx="6" transform="rotate(-6 85 65)"/><rect x="215" y="40" width="70" height="70" rx="6" transform="rotate(5 250 75)"/></g><rect x="133" y="22" width="74" height="74" rx="6" fill="#5B91A3"/><rect x="110" y="90" width="70" height="56" rx="6" fill="#131B2B"/><circle cx="170" cy="58" r="14" fill="#131B2B"/>`],
+["النموذج الأولي","ابنِ نسخة سريعة من الورق أو Figma تكفي لتجربة الفكرة.",`<rect x="120" y="8" width="100" height="144" rx="16" fill="#131B2B"/><rect x="132" y="26" width="76" height="16" rx="5" fill="#5B91A3"/><rect x="132" y="50" width="76" height="40" rx="6" fill="#CFEAE0"/><rect x="132" y="98" width="56" height="8" rx="4" fill="#5B91A3"/><rect x="132" y="120" width="76" height="20" rx="10" fill="#CFEAE0"/><path d="M60 80h40M240 80h40" stroke="#CFEAE0" stroke-width="4" stroke-dasharray="6 8" stroke-linecap="round"/>`],
+["الاختبار","جرّب مع خمسة مستخدمين، لاحظ وين يتعثرون، وارجع حسّن.",`<circle cx="160" cy="76" r="62" fill="#131B2B"/><circle cx="160" cy="76" r="62" fill="none" stroke="#CFEAE0" stroke-width="8" stroke-dasharray="300 400" stroke-linecap="round" transform="rotate(-90 160 76)"/><path d="M132 78l18 18 34-36" fill="none" stroke="#CFEAE0" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`]];
+
+let JS={},lot=[],scr=[],io=null,Q=null;
+const lp=n=>JS[n]||(JS[n]=fetch(n+".json").then(r=>r.json()).catch(()=>null));
+function lottieLib(){return window.lottie?Promise.resolve(window.lottie):(window._lp||(window._lp=new Promise(res=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js";s.onload=()=>res(window.lottie);s.onerror=()=>res(null);document.head.append(s)})))}
+async function mountL(el,name,loop){const[L,d]=await Promise.all([lottieLib(),lp(name)]);if(!L||!d||!el.isConnected)return;const a=L.loadAnimation({container:el,renderer:"svg",loop,autoplay:!RM,animationData:d});if(RM)a.goToAndStop(loop?110:69,true);lot.push(a)}
+
+function words(t){let i=0;return t.split(" ").map(w=>w.startsWith("*")?`<span class="w hl" style="--i:${i++}">${w.slice(1)}</span>`:`<span class="w" style="--i:${i++}">${w}</span>`).join(" ")}
+
+function home(){
+  const nx=nextL(),terms=G.map(g=>`<span>${g[0]}</span>`).join("");
+  return `<section class="band hero"><div class="blob" id="b1" style="width:420px;height:420px;background:#2F4A63;top:-120px;left:-120px"></div><div class="blob" id="b2" style="width:320px;height:320px;background:#5B91A3;bottom:-160px;right:30%"></div>
+  <div class="wrap hgrid"><div>
+    <h1>${words("صمّم تجارب *يحبّها الناس، خطوة بخطوة")}</h1>
+    <p class="lead">تعلّم تجربة المستخدم من الصفر بالعربي: ${ar(U.length)} وحدات، ${ar(all.length)} درساً قصيراً، وأسئلة تتأكد فيها أنك فهمت.</p>
+    <div class="acts"><a class="btn pri" href="#l-${nx.id}">${S.done.length?"أكمل: "+nx.l.t:"ابدأ التعلّم"}</a><a class="btn" href="#quiz">اختبر نفسك</a></div>
+    <div class="mini"><span>تقدّمك</span><div class="bar"><i data-w="${pct()}"></i></div><b>${ar(pct())}٪</b></div>
+  </div><div class="lot" data-r="s"><div data-lot="hero"></div></div></div></section>
+  <div class="mq" aria-hidden="true"><div class="mq-t">${terms}${terms}</div></div>
+  <section class="band"><div class="wrap"><h2 data-r>كل اللي تحتاجه في مكان واحد</h2><p class="lead" data-r style="--d:.1s">محتوى مختصر ومرتّب، تقدر تخلصه في جلسات قصيرة.</p>
+    <div class="cnt">${[[U.length,"وحدات"],[all.length,"درساً"],[mins,"دقيقة قراءة"],[G.length,"مصطلحاً"]].map((c,i)=>`<div data-r style="--d:${i*.1}s"><b data-c="${c[0]}">٠</b><span>${c[1]}</span></div>`).join("")}</div></div></section>
+  <section class="band" style="padding-top:0"><div class="wrap"><h2 data-r>رحلتك في المسار</h2><p class="lead" data-r style="--d:.1s">مرّر للأسفل وشوف الطريق يرتسم أمامك. كل محطة وحدة كاملة.</p>
+    <div class="jr" id="jr"><svg id="jrs"><path id="jrb" fill="none" stroke="#2F4A63" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"/><path id="jrp" fill="none" stroke="#CFEAE0" stroke-width="5" stroke-linecap="round"/></svg>
+    ${U.map((u,i)=>{const d=u.L.filter((l,j)=>isDone(i+"-"+j)).length,f=u.L.findIndex((l,j)=>!isDone(i+"-"+j));return `<div class="stn ${i%2?"b":"a"}"><span class="dot"></span><a class="sc" data-r="${i%2?"l":"r"}" href="#l-${i}-${f<0?0:f}"><small>الوحدة ${ar(i+1)} · ${ar(d)} من ${ar(u.L.length)}</small><h3>${u.t}</h3><p>${u.L.map(l=>l.t).join("، ")}</p><div class="bar"><i data-w="${d/u.L.length*100}"></i></div></a></div>`}).join("")}</div></div></section>
+  <section class="hs" id="hs"><div class="hs-in"><div class="hs-head"><h2>كيف يفكّر مصمم UX؟</h2><p class="lead" style="margin:0">خمس مراحل التفكير التصميمي. استمر بالتمرير.</p></div>
+    <div class="trk" id="trk">${STEPS.map((s,i)=>`<div class="step"><svg viewBox="0 0 340 160">${s[2]}</svg><b>المرحلة ${ar(i+1)}</b><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("")}</div><div class="hs-bar"><i id="hsb"></i></div></div></section>
+  <section class="band cta"><div class="ring" style="width:160px;height:160px;top:-40px;right:6%"></div><div class="ring" style="width:90px;height:90px;bottom:20px;left:8%;animation-delay:-3s"></div>
+    <div class="wrap" data-r="s"><h2>جاهز تختبر نفسك؟</h2><p style="font-size:18px">عشرة أسئلة عشوائية من كل الوحدات، وتقدر تعيدها كم مرة تبغى.</p><div class="acts" style="justify-content:center"><a class="btn" href="#quiz">ابدأ الاختبار</a></div></div></section>`;
+}
+
+function lessons(){
+  return `<section class="band"><div class="wrap"><h1 data-r>الدروس</h1><p class="lead" data-r style="--d:.1s">أنجزت ${ar(S.done.length)} من ${ar(all.length)} درساً. اختر أي درس وابدأ.</p>
+  <div class="bar" data-r style="--d:.2s;max-width:420px;margin-top:14px"><i data-w="${pct()}"></i></div>
+  ${U.map((u,i)=>`<div class="uh" data-r><h2 style="margin:0;font-size:clamp(22px,2.6vw,28px)">${u.t}</h2><span>${ar(u.L.filter((l,j)=>isDone(i+"-"+j)).length)} من ${ar(u.L.length)}</span></div>
+  <div class="ugrid">${u.L.map((l,j)=>{const id=i+"-"+j;return `<a class="lc${isDone(id)?" done":""}" data-r style="--d:${j*.08}s" href="#l-${id}"><span class="ck">${isDone(id)?"✓":""}</span><span>${l.t}</span><span class="mn">${ar(l.m)} د</span></a>`}).join("")}</div>`).join("")}</div></section>`;
+}
+
+function lesson(id){
+  const k=all.findIndex(x=>x.id===id);if(k<0)return lessons();
+  const x=all[k],l=x.l,u=U[x.u],pv=all[k-1],nx=all[k+1];
+  return `<section class="band"><div class="wrap lv"><article>
+    <div class="crumb"><a href="#lessons">الدروس</a> · ${u.t} · ${ar(l.m)} دقائق</div>
+    <h1>${words(l.t)}</h1><div class="body" id="lb">${l.b}</div>
+    <div class="chk" data-r><p>سؤال تحقق: ${l.q}</p><div class="opts">${l.o.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join("")}</div><div class="fb" id="fb"></div></div>
+    <div class="acts"><button class="btn pri" id="mark">${isDone(id)?"✓ منجز":"أنهيت الدرس"}</button>${pv?`<a class="btn" href="#l-${pv.id}">السابق</a>`:""}${nx?`<a class="btn" href="#l-${nx.id}">التالي: ${nx.l.t}</a>`:`<a class="btn" href="#quiz">إلى الاختبار</a>`}</div>
+  </article><aside data-r="l"><h3>${u.t}</h3>${u.L.map((m,j)=>{const mid=x.u+"-"+j;return `<a href="#l-${mid}" ${mid===id?'aria-current="page"':""}><span>${isDone(mid)?"✓":"○"}</span>${m.t}</a>`}).join("")}
+    <div style="margin-top:14px;color:var(--mut);font-size:14px">تقدّم المسار ${ar(pct())}٪</div><div class="bar" style="margin-top:6px"><i data-w="${pct()}"></i></div></aside></div></section>`;
+}
+function lessonAfter(id){
+  const x=all.find(x=>x.id===id);if(!x)return;const l=x.l;
+  [...$("lb").children].forEach((c,i)=>{c.dataset.r="";c.style.setProperty("--d",(.25+i*.08)+"s")});
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const ok=+b.dataset.i===l.a;
+    document.querySelectorAll(".opt").forEach(o=>o.classList.remove("right","wrong"));void b.offsetWidth;
+    b.classList.add(ok?"right":"wrong");$("fb").textContent=ok?"إجابة صحيحة، أحسنت!":"مو هذي، جرّب مرة ثانية.";$("fb").style.color=ok?"var(--m)":"var(--bad)";
+    if(ok&&!isDone(id)){S.done.push(id);save();$("mark").textContent="✓ منجز"}});
+  $("mark").onclick=()=>{S.done=isDone(id)?S.done.filter(d=>d!==id):[...S.done,id];save();$("mark").textContent=isDone(id)?"✓ منجز":"أنهيت الدرس"};
+}
+
+function quiz(){return `<section class="band"><div class="wrap"><h1 data-r style="text-align:center">الاختبار الشامل</h1><p class="lead" data-r style="--d:.1s;text-align:center;margin-inline:auto">عشرة أسئلة عشوائية من كل الوحدات.</p><div class="quiz" id="qz" data-r="s" style="--d:.2s"></div></div></section>`}
+function qStart(){Q={p:[...all].sort(()=>Math.random()-.5).slice(0,10),i:0,ans:[]};qDraw()}
+async function qSwap(fn){const z=$("qz");if(!RM)await z.animate([{opacity:1,transform:"none"},{opacity:0,transform:"translateX(60px)"}],{duration:220,easing:"ease-in"}).finished;fn();if(!RM)z.animate([{opacity:0,transform:"translateX(-60px)"},{opacity:1,transform:"none"}],{duration:380,easing:"cubic-bezier(.2,.8,.2,1)"})}
+function qDraw(){
+  const z=$("qz");if(!z)return;
+  if(!Q){z.innerHTML=`<div class="okl" data-lot="hero" style="width:200px;height:210px"></div><h2 style="text-align:center">جاهز؟</h2><p style="text-align:center;color:var(--mut)">${S.best!=null?`أفضل نتيجة لك: ${ar(S.best)} من ${ar(10)}`:"ما عندك نتيجة سابقة بعد."}</p><div class="acts" style="justify-content:center"><button class="btn pri" id="qs">ابدأ الاختبار</button></div>`;
+    $("qs").onclick=()=>qSwap(qStart);mountAll(z);return}
+  if(Q.i>=Q.p.length){const sc=Q.ans.filter((a,i)=>a===Q.p[i].l.a).length;if(S.best==null||sc>S.best){S.best=sc;save()}
+    z.innerHTML=`<div class="okl" data-lot="ok" data-once></div><div class="score"><span data-c="${sc}" data-now>٠</span> من ${ar(10)}</div><p style="text-align:center;margin-top:12px">${sc>=8?"ممتاز، أساسك قوي!":sc>=5?"جيد، راجع الدروس اللي أخطأت فيها.":"ابدأ من الدروس وارجع للاختبار."}</p>
+    <div class="rev">${Q.p.map((x,i)=>Q.ans[i]===x.l.a?"":`<div><b>${x.l.q}</b><br>الصحيح: ${x.l.o[x.l.a]} · <a href="#l-${x.id}">راجع الدرس</a></div>`).join("")}</div>
+    <div class="acts" style="justify-content:center"><button class="btn pri" id="qr">أعد الاختبار</button></div>`;
+    $("qr").onclick=()=>qSwap(qStart);mountAll(z);count(z.querySelector("[data-now]"));return}
+  const x=Q.p[Q.i];
+  z.innerHTML=`<div class="bar"><i style="width:${Q.i*10}%"></i></div><div class="qn">السؤال ${ar(Q.i+1)} من ${ar(10)} · ${U[x.u].t}</div><div class="qq">${x.l.q}</div>
+  <div class="opts">${x.l.o.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join("")}</div><div class="fb" id="qfb"></div>`;
+  requestAnimationFrame(()=>{const b=z.querySelector(".bar i");if(b)b.style.width=(Q.i+1)*10+"%"});
+  z.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(Q.ans.length>Q.i)return;const a=+b.dataset.i;Q.ans.push(a);
+    b.classList.add(a===x.l.a?"right":"wrong");if(a!==x.l.a)z.querySelector(`[data-i="${x.l.a}"]`).classList.add("right");
+    $("qfb").innerHTML=`<button class="btn pri" id="qn">${Q.i===9?"شوف النتيجة":"التالي"}</button>`;$("qn").onclick=()=>qSwap(()=>{Q.i++;qDraw()});$("qn").focus()});
+}
+
+function glossary(){return `<section class="band"><div class="wrap"><div class="gh"><div><h1 data-r>قاموس المصطلحات</h1><p class="lead" data-r style="--d:.1s;margin:0">أهم الكلمات اللي بتسمعها في عالم UX.</p></div>
+  <label data-r style="--d:.2s"><span style="display:block;font-size:14px;margin-bottom:6px;color:var(--mut)">ابحث عن مصطلح</span><input type="search" id="gq" placeholder="مثال: نموذج أولي"></label></div>
+  <div class="terms" id="terms"></div><p id="gEmpty" style="color:var(--mut);margin-top:20px" hidden>ما فيه مصطلح يطابق بحثك.</p></div></section>`}
+function gDraw(){const q=$("gq").value.trim().toLowerCase(),r=G.filter(g=>!q||g.join(" ").toLowerCase().includes(q));
+  $("terms").innerHTML=r.map((g,i)=>`<div class="term" style="--d:${Math.min(i,12)*.05}s"><b>${g[0]}</b><em>${g[1]}</em><p>${g[2]}</p></div>`).join("");$("gEmpty").hidden=r.length>0}
+
+function count(el){const n=+el.dataset.c;if(RM){el.textContent=ar(n);return}const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/1300),e=1-(1-p)**3;el.textContent=ar(Math.round(n*e));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function mountAll(root){root.querySelectorAll("[data-lot]").forEach(el=>mountL(el,el.dataset.lot,!el.hasAttribute("data-once")))}
+
+function journey(){
+  const jr=$("jr");if(!jr)return;
+  const draw=()=>{if(!jr.isConnected){ro.disconnect();return}const R=jr.getBoundingClientRect(),P=[...jr.querySelectorAll(".dot")].map(d=>{const b=d.getBoundingClientRect();return[b.left+b.width/2-R.left,b.top+b.height/2-R.top]});
+    let d=`M${P[0][0]} ${P[0][1]}`;for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],m=(a[1]+b[1])/2;d+=` C${a[0]} ${m} ${b[0]} ${m} ${b[0]} ${b[1]}`}
+    $("jrb").setAttribute("d",d);$("jrp").setAttribute("d",d);const L=$("jrp").getTotalLength();$("jrp").style.strokeDasharray=L;jr._L=L;jr._P=P;upd()};
+  const upd=()=>{if(!jr.isConnected)return;const R=jr.getBoundingClientRect(),y=innerHeight*.62-R.top,P=jr._P||[];if(!P.length)return;
+    const p=Math.max(0,Math.min(1,(y-P[0][1])/(P[P.length-1][1]-P[0][1])));$("jrp").style.strokeDashoffset=jr._L*(1-p);
+    jr.querySelectorAll(".dot").forEach((d,i)=>d.classList.toggle("on",y>=P[i][1]))};
+  const ro=new ResizeObserver(draw);ro.observe(jr);scr.push(upd);
+}
+function hscroll(){
+  const hs=$("hs"),trk=$("trk");if(!hs||RM)return;
+  scr.push(()=>{const R=hs.getBoundingClientRect(),p=Math.max(0,Math.min(1,-R.top/(R.height-innerHeight)));
+    trk.style.transform=`translateX(${p*Math.max(0,trk.scrollWidth-innerWidth)}px)`;$("hsb").style.transform=`scaleX(${p})`});
+}
+function parallax(){const b1=$("b1"),b2=$("b2");if(!b1||RM)return;scr.push(()=>{const y=scrollY;b1.style.transform=`translateY(${y*.3}px)`;b2.style.transform=`translateY(${-y*.18}px)`})}
+
+function after(view,arg){
+  io&&io.disconnect();
+  io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add("in");
+    t.querySelectorAll("[data-c]:not([data-now])").forEach(count);t.querySelectorAll(".bar i[data-w]").forEach(b=>b.style.width=b.dataset.w+"%");io.unobserve(t)}),{threshold:.15,rootMargin:"0px 0px -8% 0px"});
+  if(view==="lesson")lessonAfter(arg);
+  document.querySelectorAll("[data-r],.cnt div,.mini,.sc").forEach(el=>io.observe(el));
+  if(view==="quiz")qDraw();
+  if(view==="glossary"){$("gq").oninput=gDraw;gDraw()}
+  mountAll($("view"));journey();hscroll();parallax();onScroll();
+  document.querySelectorAll("nav a.l").forEach(a=>a.classList.toggle("on",a.dataset.v===view||(view==="lesson"&&a.dataset.v==="lessons")));
+}
+function render(){
+  lot.forEach(a=>a.destroy());lot=[];scr=[];
+  const h=location.hash.slice(1)||"home";let v=h,arg;
+  if(h.startsWith("l-")){v="lesson";arg=h.slice(2)}else if(!["home","lessons","quiz","glossary"].includes(h))v="home";
+  $("view").innerHTML=v==="home"?home():v==="lessons"?lessons():v==="lesson"?lesson(arg):v==="quiz"?quiz():glossary();
+  document.title=v==="lesson"&&all.find(x=>x.id===arg)?all.find(x=>x.id===arg).l.t+" · مسار UX":"مسار UX";
+  after(v,arg);
+}
+let busy=false,first=true;
+async function go(){
+  if(first||RM){first=false;render();scrollTo(0,0);return}
+  if(busy)return;busy=true;
+  const c=$("cur"),[a,b]=c.querySelectorAll("i"),lg=c.querySelector("b"),o={duration:520,easing:"cubic-bezier(.7,0,.3,1)",fill:"forwards"};
+  c.style.visibility="visible";
+  a.animate([{transform:"translateX(100%)"},{transform:"translateX(0)"}],o);
+  await b.animate([{transform:"translateX(100%)"},{transform:"translateX(0)"}],{...o,delay:90}).finished;
+  lg.animate([{opacity:0,transform:"scale(.9)"},{opacity:1,transform:"none"}],{duration:250,fill:"forwards"});
+  render();scrollTo(0,0);await new Promise(r=>setTimeout(r,200));
+  lg.animate([{opacity:1},{opacity:0}],{duration:200,fill:"forwards"});
+  b.animate([{transform:"translateX(0)"},{transform:"translateX(-100%)"}],o);
+  await a.animate([{transform:"translateX(0)"},{transform:"translateX(-100%)"}],{...o,delay:90}).finished;
+  c.style.visibility="hidden";busy=false;
+}
+let tick=false;
+function onScroll(){const m=document.documentElement.scrollHeight-innerHeight;$("pb").style.transform=`scaleX(${m>0?scrollY/m:0})`;scr.forEach(f=>f())}
+addEventListener("scroll",()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;onScroll()})},{passive:true});
+addEventListener("resize",onScroll);
+addEventListener("hashchange",go);
+go();
+}
+</script>
+</body>
+</html>
